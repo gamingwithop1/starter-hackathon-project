@@ -1,0 +1,30 @@
+[Unit]
+Description=Ship gateway logs to Snowflake
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=gemmaship
+EnvironmentFile=/etc/gemma-gateway/shipper.env
+ExecStart=/opt/gemma-gateway/venv/bin/python /opt/gemma-gateway/shipper/shipper.py
+Restart=always
+RestartSec=5
+StateDirectory=gemma-shipper
+ReadOnlyPaths=/var/log/gemma-gateway
+RestrictAddressFamilies=AF_INET AF_INET6
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target

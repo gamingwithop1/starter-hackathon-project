@@ -1,0 +1,30 @@
+[Unit]
+Description=Gemma security gateway
+After=network.target ollama.service
+
+[Service]
+User=gemmagw
+UMask=0027
+EnvironmentFile=/etc/gemma-gateway/gateway.env
+WorkingDirectory=/opt/gemma-gateway/gateway
+ExecStart=/opt/gemma-gateway/venv/bin/uvicorn gateway:app --host 127.0.0.1 --port 8080 --no-server-header --limit-concurrency 64 --timeout-keep-alive 5
+Restart=always
+RestartSec=2
+ReadWritePaths=/var/log/gemma-gateway
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=multi-user.target
